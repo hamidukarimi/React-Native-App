@@ -4,7 +4,7 @@ import TrendingCard from "./TrendingCard";
 import api from "@/api/api";
 import TrendingPlaceholder from "./placeholders/TrendingPlaceholder";
 
-const Trending = () => {
+const Trending = ({ refreshing }) => {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
@@ -26,6 +26,13 @@ const Trending = () => {
   useEffect(() => {
     fetchTrendings();
   }, [fetchTrendings]);
+
+  // re-fetch when refreshing changes
+  useEffect(() => {
+    if (refreshing) {
+      fetchTrendings();
+    }
+  }, [refreshing]);
 
   const trendings = data?.data || [];
 

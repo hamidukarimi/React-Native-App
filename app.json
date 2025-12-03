@@ -13,7 +13,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "black", //#E6F4FE
+        "backgroundColor": "#000000",
         "foregroundImage": "./assets/images/logo.png",
         "backgroundImage": "./assets/images/logo.png",
         "monochromeImage": "./assets/images/logo.png"
@@ -43,6 +43,20 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "backendUrl": "",
+      "router": {},
+      "eas": {
+        "projectId": "3808e070-76b2-4833-83e4-78bf96c30551"
+      }
+    },
+    "owner": "hkarimi",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/3808e070-76b2-4833-83e4-78bf96c30551"
     }
   }
 }

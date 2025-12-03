@@ -4,7 +4,7 @@ import RecentlyWatchedCard from "./RecentlyWatchedCard";
 import api from "@/api/api";
 import RecentlyWatchedPlaceholder from "./placeholders/RecentlyWatchedPlaceholder";
 
-const RecentlyWatched = () => {
+const RecentlyWatched = ({ refreshing }) => {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
@@ -28,6 +28,13 @@ const RecentlyWatched = () => {
   useEffect(() => {
     fetchHistory();
   }, [fetchHistory]);
+
+  // re-fetch when refreshing changes
+  useEffect(() => {
+    if (refreshing) {
+      fetchHistory();
+    }
+  }, [refreshing]);
 
   const videos = data?.data || [];
 
